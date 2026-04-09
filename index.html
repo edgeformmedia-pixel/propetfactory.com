@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pro Pet - Happy pets, happy hearts</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700;800&family=Inter:wght@400;500;600&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  :root{
+    --brown-dark:#3d2414;
+    --brown:#4a2e1c;
+    --cream:#faf5ec;
+    --cream-2:#f5ead5;
+    --tan:#e8d4b0;
+    --text:#3d2414;
+    --muted:#6b5440;
+    --accent:#b8862f;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Inter',sans-serif;color:var(--text);background:var(--cream);line-height:1.5}
+  img{max-width:100%;display:block}
+  a{text-decoration:none;color:inherit}
+  button{font-family:inherit;cursor:pointer;border:none;background:none}
+
+  /* Top bar */
+  .topbar{background:var(--brown-dark);color:#f5ead5;font-size:13px;padding:10px 40px;display:flex;justify-content:space-between;align-items:center}
+  .topbar-left{display:flex;align-items:center;gap:8px}
+  .topbar-right{display:flex;align-items:center;gap:18px}
+  .topbar-right .shipping{display:flex;align-items:center;gap:8px;margin-right:10px}
+  .topbar-right .socials{display:flex;gap:14px}
+  .topbar i{font-size:14px}
+
+  /* Nav */
+  .nav{background:var(--cream);padding:20px 50px;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:5}
+  .logo{height:90px;width:auto}
+  .nav-links{display:flex;gap:42px;align-items:center}
+  .nav-links a{font-weight:500;font-size:15px;color:var(--brown);display:flex;align-items:center;gap:6px}
+  .nav-links a i{font-size:10px}
+  .nav-icons{display:flex;gap:22px;align-items:center}
+  .nav-icons button{font-size:18px;color:var(--brown);position:relative}
+  .cart-badge{position:absolute;top:-8px;right:-8px;background:var(--brown-dark);color:#fff;border-radius:50%;width:18px;height:18px;font-size:10px;display:flex;align-items:center;justify-content:center}
+
+  /* Hero */
+  .hero{position:relative;background:var(--cream);padding:40px 50px 120px;overflow:hidden}
+  .hero-inner{display:grid;grid-template-columns:1fr 1.2fr;gap:40px;align-items:center;max-width:1400px;margin:0 auto}
+  .hero h1{font-family:'Fraunces',serif;font-size:72px;font-weight:700;line-height:1;color:var(--brown);letter-spacing:-1px}
+  .hero h1 .heart{color:var(--accent);font-size:38px;vertical-align:middle}
+  .hero h1 .underline{display:inline-block;border-bottom:2px solid var(--accent);width:80px;margin-top:6px}
+  .hero p{margin-top:28px;font-size:16px;color:var(--muted);max-width:380px;line-height:1.7}
+  .hero-buttons{margin-top:32px;display:flex;gap:14px}
+  .btn{padding:14px 28px;border-radius:8px;font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:8px;transition:all .2s}
+  .btn-primary{background:var(--brown-dark);color:#f5ead5}
+  .btn-primary:hover{background:#2a1809}
+  .btn-outline{background:transparent;color:var(--brown);border:1.5px solid var(--brown)}
+  .btn-outline:hover{background:var(--brown);color:var(--cream)}
+  .hero-image{position:relative}
+  .hero-image img{border-radius:12px;width:100%}
+  .hero-image .heart-doodle{position:absolute;right:-20px;top:30px;color:var(--accent);font-size:60px;opacity:.6}
+
+  /* Wave separator */
+  .wave{height:60px;background:var(--cream);position:relative;margin-top:-60px}
+  .wave::after{content:"";position:absolute;inset:0;background:var(--cream-2);clip-path:polygon(0 60%,10% 40%,25% 55%,40% 35%,55% 50%,70% 30%,85% 45%,100% 35%,100% 100%,0 100%)}
+
+  /* Features */
+  .features{background:var(--cream-2);padding:50px 50px 70px}
+  .features-grid{max-width:1300px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
+  .feature{display:flex;align-items:flex-start;gap:16px}
+  .feature-icon{width:52px;height:52px;border-radius:50%;background:#e8d4b0;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--brown-dark);font-size:20px}
+  .feature h3{font-family:'Fraunces',serif;font-size:17px;font-weight:700;margin-bottom:4px;color:var(--brown-dark)}
+  .feature p{font-size:13px;color:var(--muted);line-height:1.5}
+
+  /* Promise */
+  .promise{background:var(--cream-2);padding:40px 50px 80px;position:relative}
+  .promise-inner{max-width:1300px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px;align-items:center}
+  .promise-img{position:relative;transform:rotate(-2deg);border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(60,30,10,.15)}
+  .promise-img.right{transform:rotate(2deg)}
+  .promise-img img{width:100%;height:320px;object-fit:cover}
+  .promise-img .heart-overlay{position:absolute;top:18px;left:18px;color:#fff;font-size:28px;opacity:.9}
+  .promise-img.right .heart-overlay{top:auto;bottom:18px;right:18px;left:auto}
+  .promise-text{text-align:center;padding:0 10px}
+  .promise-text .script{font-family:'Dancing Script',cursive;font-size:22px;color:var(--accent);margin-bottom:8px}
+  .promise-text h2{font-family:'Fraunces',serif;font-size:34px;font-weight:700;color:var(--brown-dark);line-height:1.15;margin-bottom:16px}
+  .promise-text p{font-size:14px;color:var(--muted);line-height:1.7;margin-bottom:24px;max-width:340px;margin-left:auto;margin-right:auto}
+
+  /* Shop by category */
+  .categories{background:var(--cream);padding:60px 50px 80px;text-align:center}
+  .categories h2{font-family:'Fraunces',serif;font-size:34px;font-weight:700;color:var(--brown-dark);margin-bottom:8px;display:inline-flex;align-items:center;gap:14px}
+  .categories h2::before,.categories h2::after{content:"🐾";font-size:20px;color:var(--accent)}
+  .cat-divider{width:200px;height:2px;background:var(--accent);margin:0 auto 50px;opacity:.4}
+  .cat-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(8,1fr);gap:20px}
+  .cat-item{display:flex;flex-direction:column;align-items:center;gap:12px;cursor:pointer;transition:transform .2s}
+  .cat-item:hover{transform:translateY(-4px)}
+  .cat-circle{width:82px;height:82px;border-radius:50%;background:var(--cream-2);display:flex;align-items:center;justify-content:center;font-size:30px;color:var(--brown-dark)}
+  .cat-item span{font-size:13px;font-weight:500;color:var(--brown)}
+
+  @media (max-width: 900px){
+    .hero-inner,.promise-inner,.features-grid,.cat-grid{grid-template-columns:1fr}
+    .hero h1{font-size:48px}
+    .nav-links{display:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- Top bar -->
+<div class="topbar">
+  <div class="topbar-left"><i class="fa-solid fa-heart"></i><span>Because every pet deserves the best.</span></div>
+  <div class="topbar-right">
+    <div class="shipping"><i class="fa-solid fa-box"></i><span>Free shipping on orders over $75</span></div>
+    <div class="socials">
+      <a href="#"><i class="fa-brands fa-facebook"></i></a>
+      <a href="#"><i class="fa-brands fa-instagram"></i></a>
+      <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+    </div>
+  </div>
+</div>
+
+<!-- Nav -->
+<nav class="nav">
+  <img src="logo.png" alt="Pro Pet" class="logo">
+  <div class="nav-links">
+    <a href="#">Shop <i class="fa-solid fa-chevron-down"></i></a>
+    <a href="#">Dogs <i class="fa-solid fa-chevron-down"></i></a>
+    <a href="#">Cats</a>
+    <a href="#">Brands</a>
+    <a href="#">About Us</a>
+    <a href="#">Blog</a>
+  </div>
+  <div class="nav-icons">
+    <button><i class="fa-solid fa-magnifying-glass"></i></button>
+    <button><i class="fa-regular fa-user"></i></button>
+    <button><i class="fa-solid fa-bag-shopping"></i><span class="cart-badge">0</span></button>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <h1>Happy pets,<br>happy hearts.<span class="heart">♥</span></h1>
+      <div class="underline"></div>
+      <p>Premium food, treats, and essentials for the furry family members who mean the world to you.</p>
+      <div class="hero-buttons">
+        <a href="shop.html" class="btn btn-primary">Shop Now 🐾</a>
+        <a href="shop.html" class="btn btn-outline">Shop by Pet</a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <img src="hero.png" alt="Happy pets">
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section class="features">
+  <div class="features-grid">
+    <div class="feature">
+      <div class="feature-icon"><i class="fa-solid fa-paw"></i></div>
+      <div><h3>Premium Quality</h3><p>Hand-picked products you can trust.</p></div>
+    </div>
+    <div class="feature">
+      <div class="feature-icon"><i class="fa-solid fa-heart"></i></div>
+      <div><h3>Made with Love</h3><p>Chosen with pets' health and happiness in mind.</p></div>
+    </div>
+    <div class="feature">
+      <div class="feature-icon"><i class="fa-solid fa-truck"></i></div>
+      <div><h3>Fast & Free Shipping</h3><p>On orders over $75 within the U.S.</p></div>
+    </div>
+    <div class="feature">
+      <div class="feature-icon"><i class="fa-solid fa-award"></i></div>
+      <div><h3>Happy Guarantee</h3><p>Not satisfied? We'll make it right.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Promise -->
+<section class="promise">
+  <div class="promise-inner">
+    <div class="promise-img">
+      <img src="yellowdog.png" alt="Happy dog">
+      <i class="fa-regular fa-heart heart-overlay"></i>
+    </div>
+    <div class="promise-text">
+      <div class="script">Our Promise ♥</div>
+      <h2>More than a store.<br>We're pet people.</h2>
+      <p>At Pro Pet, we believe pets are family. That's why we're here to help you give them the best life possible—every single day.</p>
+      <button class="btn btn-primary">Learn Our Story 🐾</button>
+    </div>
+    <div class="promise-img right">
+      <img src="cat.png" alt="Cute cat">
+      <i class="fa-regular fa-heart heart-overlay"></i>
+    </div>
+  </div>
+</section>
+
+<!-- Shop by Category -->
+<section class="categories">
+  <h2>Shop by Category</h2>
+  <div class="cat-divider"></div>
+  <div class="cat-grid">
+    <div class="cat-item"><div class="cat-circle"><i class="fa-solid fa-bowl-food"></i></div><span>Dog Food</span></div>
+    <div class="cat-item"><div class="cat-circle"><i class="fa-solid fa-fish"></i></div><span>Cat Food</span></div>
+    <div class="cat-item"><div class="cat-circle"><i class="fa-solid fa-bone"></i></div><span>Treats</span></div>
+    <div class="cat-item"><div class="cat-circle"><i class="fa-solid fa-baseball"></i></div><span>Toys</span></div>
+    <div class="cat-item"><div class="cat-circle"><i class="fa-solid fa-bed"></i></div><span>Beds</span></div>
+    <div class="cat-item"><div class="cat-circle"><i class="fa-solid fa-pills"></i></div><span>Supplements</span></div>
+    <div class="cat-item"><div class="cat-circle"><i class="fa-solid fa-tag"></i></div><span>Accessories</span></div>
+    <div class="cat-item"><div class="cat-circle"><i class="fa-solid fa-percent"></i></div><span>Sale</span></div>
+  </div>
+</section>
+
+</body>
+</html>
